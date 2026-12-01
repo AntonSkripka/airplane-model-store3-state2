@@ -10,14 +10,14 @@ import { arrOfModels } from '@/utils';
 import aircrafts from "@/json/aircrafts.json";
 //! Приклад початкового сортування на ім'я (за полем name.brief)
 aircrafts.sort((a, b) => a.name.brief.localeCompare(b.name.brief))
-//! Сортування, в якому моделі, яких немає в наявності знаходяться в кінці списку
-.sort((a, b) => {
-    const aHasKey = a.model.actualImages !== undefined;
-    const bHasKey = b.model.actualImages !== undefined;
+    //! Сортування, в якому моделі, яких немає в наявності знаходяться в кінці списку
+    .sort((a, b) => {
+        const aHasKey = a.model.actualImages !== undefined;
+        const bHasKey = b.model.actualImages !== undefined;
 
-    if (aHasKey === bHasKey) return 0;
-    return aHasKey ? -1 : 1;
-});
+        if (aHasKey === bHasKey) return 0;
+        return aHasKey ? -1 : 1;
+    });
 
 // import css from "./AppFiltration.module.css";
 
@@ -25,6 +25,7 @@ aircrafts.sort((a, b) => a.name.brief.localeCompare(b.name.brief))
 export class App extends Component {
     state = {
         aircraftsArray: aircrafts,
+        box: [],
         title: "Магазин літальних апаратів",
         // isPlanesOn: false,
         // isHelicoptersOn: false,
@@ -35,16 +36,16 @@ export class App extends Component {
 
     setAll = () => {
         console.log("Кнопка All")
-        this.setState({ 
+        this.setState({
             aircraftsArray: aircrafts,
             title: "Магазин літальних апаратів",
             backgroundColor: "green",
-            activeButton: "all" 
+            activeButton: "all"
         });
     }
     setPlanes = () => {
         console.log("Кнопка Planes")
-        this.setState({ 
+        this.setState({
             aircraftsArray: aircrafts.filter(item => item.aircraftType === "plane"),
             title: "Магазин літаків",
             backgroundColor: "yellow",
@@ -53,43 +54,53 @@ export class App extends Component {
     }
     setBiplanes = () => {
         console.log("Кнопка biplanes")
-        this.setState({ 
+        this.setState({
             aircraftsArray: aircrafts.filter(item => item.aircraftType === "biplane"),
             title: "Магазин біпланів",
             backgroundColor: "pink",
-            activeButton: "biplanes" 
+            activeButton: "biplanes"
         });
     }
 
     setHelicopters = () => {
         console.log("Кнопка helicopters")
-        this.setState({ 
+        this.setState({
             aircraftsArray: aircrafts.filter(item => item.aircraftType === "helicopter"),
             title: "Магазин гелікоптерів",
             backgroundColor: "lightblue",
-            activeButton: "helicopters" 
+            activeButton: "helicopters"
         });
     }
 
     setBox = () => {
         console.log("Кнопка box")
-        this.setState({ 
-            aircraftsArray: [],
+        this.setState({
+            aircraftsArray: aircrafts.filter(item => this.state.box.includes(item.id)),
             title: "Кошик",
             backgroundColor: "orange",
-            activeButton: "box" 
+            activeButton: "box"
         });
+    }
+
+    setIdBox = (id, box) => {
+        console.log(id, box);
+        if (box.includes(id)) {
+            this.setState({box: box.filter(n => n != id).sort((a, b) => a.localeCompare(b))});
+            return;
+        }
+        this.setState((prevState) => ({box: [...prevState.box, id].sort((a, b) => a.localeCompare(b))}));
     }
 
     render() {
         const {
-            aircraftsArray, 
+            aircraftsArray,
             title,
             // isPlanesOn, 
             // isHelicoptersOn, 
             // isAllOn, 
             backgroundColor,
-            activeButton
+            activeButton,
+            box,
         } = this.state;
         const numOfAircrafts = aircraftsArray.length;
         let numOfModels = arrOfModels(aircraftsArray);
@@ -97,12 +108,14 @@ export class App extends Component {
         console.log("🔢aircrafts:", aircrafts);
         console.log("🔢background:", backgroundColor);
         console.log("🔢title:", title);
+        console.log("Масив айді обраних елементів:", box);
         console.log("-------------------------------------------------------");
 
         return (
             <>
                 <Filter
                     activeButton={activeButton}
+                    boxLength={box.length}
                     onSetAll={this.setAll}
                     onSetPlanes={this.setPlanes}
                     onSetHelicopters={this.setHelicopters}
@@ -136,7 +149,7 @@ export class App extends Component {
                     numOfAircrafts={numOfAircrafts} // Кількість ЛА в магазині
                     numOfModels={numOfModels} // Кількість моделей в магазині
                 >
-                    {numOfAircrafts ? <PlanesList items={aircraftsArray} /> : "Нічого не вибрано"}
+                    {numOfAircrafts ? <PlanesList items={aircraftsArray} box={box} setIdBox={this.setIdBox} /> : "Нічого не вибрано"}
                 </Section>
             </>
         )

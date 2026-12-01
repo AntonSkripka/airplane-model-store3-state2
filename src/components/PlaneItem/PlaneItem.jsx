@@ -70,6 +70,10 @@ function onErrorImg(e) {
 // }
 
 export default function PlaneItem({
+    box,
+    id,
+    setIdBox,
+
     url = defaultImage,
     promotialUrl = defaultImage,
     realUrl = [templateOutOfStock],
@@ -91,8 +95,6 @@ export default function PlaneItem({
 
     numOfModels
 }) {
-    console.log(realUrl,
-    realFullUrl)
     return (
         <>
             {/* //! Приклад react-icons */}
@@ -160,6 +162,7 @@ export default function PlaneItem({
             <ItemButtonStyled
                 className={realUrl.length !== 1 ? `${css.itemButton}` : `${css.itemButton} ${css.buttonDisabled}`}
                 type="button"
+                onClick={() => setIdBox(id, box)}
             >
                     Додати до кошику
             </ItemButtonStyled>

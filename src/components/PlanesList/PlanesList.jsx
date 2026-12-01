@@ -35,7 +35,7 @@ import css from "./PlanesList.module.css"; //! CSS-модулі
 //     }
 // }
 
-export default function PlanesList({ items }) {
+export default function PlanesList({ items, box, setIdBox }) {
     const arrayOfModels = arrOfModels(items, false);
     return (
         <PlanesListStyled 
@@ -77,6 +77,10 @@ export default function PlanesList({ items }) {
                     yearOfManufacture={item.info.year}
                 >
                     <PlaneItem
+                        id={item.id}
+                        box={box}
+                        setIdBox={setIdBox}
+
                         url={item.url.main}
                         promotialUrl = {item.url.promotional}
                         realUrl={item.model.actualImages}

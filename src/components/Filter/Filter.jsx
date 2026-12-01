@@ -1,6 +1,6 @@
 import css from "./Filter.module.css";
 
-export function Filter({activeButton, onSetAll, onSetPlanes, onSetHelicopters, onSetBiplanes, onSetBox }) {
+export function Filter({activeButton, boxLength, onSetAll, onSetPlanes, onSetHelicopters, onSetBiplanes, onSetBox }) {
 
     return (
     <div className={css.filterBox}>
@@ -45,7 +45,7 @@ export function Filter({activeButton, onSetAll, onSetPlanes, onSetHelicopters, o
             type="button"
             onClick={onSetBox}
         >
-            Кошик {0}
+            Кошик {boxLength}
         </button>
     </div>
     )
