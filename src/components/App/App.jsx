@@ -25,13 +25,31 @@ aircrafts.sort((a, b) => a.name.brief.localeCompare(b.name.brief))
 export class App extends Component {
     state = {
         aircraftsArray: aircrafts,
-        box: [],
+        box: JSON.parse(localStorage.getItem("selectedBox")) || [],
         title: "Магазин літальних апаратів",
         // isPlanesOn: false,
         // isHelicoptersOn: false,
         // isAllOn: false,
         backgroundColor: "green",
         activeButton: "all"
+    };
+
+    //! 2.localStorage - Створення запису в localStorage під час першого запуску якщо його немає
+    componentDidMount() {
+        const saved = localStorage.getItem("selectedBox");
+        if (!saved) {
+            localStorage.setItem("selectedBox", JSON.stringify([]));
+        }
+    };
+
+    //! 3.localStorage - Оновлення(синхронізація) localStorage при кожній зміні selectedButtonsIdx
+    componentDidUpdate(prevProps, prevState) {
+        if (prevState.box !== this.state.box) {
+            localStorage.setItem(
+                "selectedBox",
+                JSON.stringify(this.state.box)
+            );
+        }
     };
 
     setAll = () => {
