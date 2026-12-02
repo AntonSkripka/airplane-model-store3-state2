@@ -93,3 +93,13 @@
     color: #c1c1c1;
     background-color: #808080;
 }
+
+/*! Якщо доданий в кошик */
+.itemButton.inCart {
+    background-color: #902a00 !important;
+}
+.itemButton.inCart:hover {
+    color: #d9d902 !important;
+    background-color: #008080 !important;
+}
+

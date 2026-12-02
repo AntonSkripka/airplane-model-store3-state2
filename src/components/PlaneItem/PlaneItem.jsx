@@ -95,6 +95,7 @@ export default function PlaneItem({
 
     numOfModels
 }) {
+    let isInCard = box.includes(id);
     return (
         <>
             {/* //! Приклад react-icons */}
@@ -160,11 +161,11 @@ export default function PlaneItem({
                 description={description}
             />
             <ItemButtonStyled
-                className={realUrl.length !== 1 ? `${css.itemButton}` : `${css.itemButton} ${css.buttonDisabled}`}
+                className={realUrl.length !== 1 ? `${isInCard ? `${css.itemButton} ${css.inCart}` : `${css.itemButton}`}` : `${css.itemButton} ${css.buttonDisabled}`}
                 type="button"
                 onClick={() => setIdBox(id, box)}
             >
-                    Додати до кошику
+                    {isInCard ? `❌ Видалити із кошика` : `✅ Додати до кошику`}
             </ItemButtonStyled>
         </>
     )
