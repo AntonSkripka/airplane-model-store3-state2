@@ -84,12 +84,32 @@ export class App extends Component {
 
     setIdBox = (id, box) => {
         console.log(id, box);
+
         if (box.includes(id)) {
-            this.setState({box: box.filter(n => n != id).sort((a, b) => a.localeCompare(b))});
+            this.setState(
+                {
+                    box: box.filter(n => n !== id).sort((a, b) => a.localeCompare(b))
+                },
+                this.checkCardPage
+            );
             return;
         }
-        this.setState((prevState) => ({box: [...prevState.box, id].sort((a, b) => a.localeCompare(b))}));
-    }
+
+        this.setState(
+            (prevState) => ({
+                box: [...prevState.box, id].sort((a, b) => a.localeCompare(b))
+            }),
+            this.checkCardPage 
+        );
+    };
+
+    checkCardPage = () => {
+        if (this.state.title === "Кошик") {
+            this.setState({
+                aircraftsArray: aircrafts.filter(item => this.state.box.includes(item.id))
+            });
+        }
+    };
 
     render() {
         const {
